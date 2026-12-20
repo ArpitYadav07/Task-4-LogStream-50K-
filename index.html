@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <title>LogStream 50K — Virtualized Log Inspector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">L<span>_</span></div>
+        <div><p class="eyebrow">OBSERVABILITY / LIVE SYSTEM</p><h1>LogStream <span>50K</span></h1></div>
+      </div>
+      <div class="connection"><i class="pulse"></i><span id="streamStatus">STREAM CONNECTED</span><span class="divider">/</span><span id="clock">--:--:--</span></div>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">REAL-TIME EVENT MONITOR</p><h2>System log terminal</h2><p class="subtext">50,000 historical events · live ingestion at 25 events/sec · virtualized rendering</p></div>
+      <div class="intro-actions"><button id="pauseBtn" class="button button-primary"><span id="pauseIcon">Ⅱ</span> Pause stream</button><button id="clearSearchBtn" class="button button-quiet">Clear filters</button></div>
+    </section>
+
+    <section class="stats-grid" aria-label="Live statistics">
+      <article class="stat-card"><span class="stat-label">TOTAL LOGS</span><strong id="totalLogs">50,000</strong><small>Historical + live</small></article>
+      <article class="stat-card"><span class="stat-label">FILTERED COUNT</span><strong id="filteredCount">50,000</strong><small id="filterSummary">All severities</small></article>
+      <article class="stat-card"><span class="stat-label">ACTIVE DOM NODES</span><strong id="domNodes">0 / 60</strong><small>Hard-capped renderer</small></article>
+      <article class="stat-card stat-live"><span class="stat-label">INGESTION RATE</span><strong><span id="rate">25</span><em> / sec</em></strong><small><i class="tiny-pulse"></i> Live event stream</small></article>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search messages, services, IDs..." autocomplete="off"><kbd>⌘ K</kbd></div>
+      <div class="filter-group" role="group" aria-label="Filter by severity">
+        <button class="filter-chip active" data-level="ALL">All</button>
+        <button class="filter-chip" data-level="INFO"><i class="dot info"></i>Info</button>
+        <button class="filter-chip" data-level="WARN"><i class="dot warn"></i>Warn</button>
+        <button class="filter-chip" data-level="ERROR"><i class="dot error"></i>Error</button>
+        <button class="filter-chip" data-level="DEBUG"><i class="dot debug"></i>Debug</button>
+      </div>
+    </section>
+
+    <section class="terminal-card">
+      <div class="terminal-head">
+        <div class="terminal-title"><span class="terminal-lights"><i></i><i></i><i></i></span><span>production-api / event stream</span></div>
+        <div class="terminal-meta"><span id="matchCount">0 matches</span><span class="meta-divider">·</span><span id="rangeLabel">Waiting for logs</span><div class="match-nav" role="group" aria-label="Search match navigation"><button id="prevMatchBtn" type="button" aria-label="Previous match" title="Previous match">↑ Prev</button><button id="nextMatchBtn" type="button" aria-label="Next match" title="Next match">Next ↓</button></div></div>
+      </div>
+      <div class="column-head"><span>TIME</span><span>LEVEL</span><span>SERVICE</span><span>MESSAGE</span></div>
+      <div id="logViewport" class="log-viewport" tabindex="0" aria-label="Virtualized log events">
+        <div id="spacer" class="spacer"><div id="rowsLayer" class="rows-layer"></div></div>
+        <div id="emptyState" class="empty-state" hidden><strong>No matching events</strong><span>Try another keyword or severity.</span></div>
+      </div>
+      <div class="terminal-foot">
+        <span><i class="tiny-pulse"></i> <span id="footStatus">Receiving events</span></span>
+        <button id="jumpBtn" class="jump-button" hidden>↓ Jump to latest</button>
+        <span class="foot-hint">VIRTUAL WINDOW <b id="windowLabel">0–0</b></span>
+      </div>
+    </section>
+    <footer><span>LOGSTREAM_50K.JS <b>BUILD 04.1</b></span><span>VANILLA JS / NO FRAMEWORKS</span><span>RENDER LIMIT <b>60 NODES</b></span></footer>
+  </main>
+  <script src="generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
