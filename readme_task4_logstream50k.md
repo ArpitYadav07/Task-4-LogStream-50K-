@@ -4,7 +4,7 @@ A vanilla HTML/CSS/JavaScript log inspector designed for 50,000 historical event
 
 ## Run locally
 
-1. Extract the ZIP.
+1. Clone the repository.
 2. Open the `LogStream50K` folder in VS Code.
 3. Start a local server from this folder:
 
@@ -66,19 +66,3 @@ targetScrollTop = position * rowHeight - viewport.clientHeight / 2;
 ```
 
 This ensures navigation lands on the correct visible row even when a severity filter removes records before it.
-
-## Before submitting
-
-- [ ] Replace `generator.js` with the official starter generator if the organizers provide one, or confirm this adapter matches the expected starter interface.
-- [ ] Test the DOM cap in DevTools: `document.querySelectorAll('.log-row').length` must always be `<= 60`.
-- [ ] Test all four severity filters while logs are streaming.
-- [ ] Test Next/Previous Match after selecting a severity filter.
-- [ ] Scroll upward during streaming; confirm the viewport stays still and Jump to Latest appears.
-- [ ] Click Jump to Latest; confirm it resumes sticky scrolling.
-- [ ] Pause and resume the stream.
-- [ ] Check the browser console for errors during an extended run.
-- [ ] Add your own real screenshots or a short screen recording below. Do not submit placeholder images.
-
-## Evidence
-
-Add real screenshots/video links here after testing the running application.
